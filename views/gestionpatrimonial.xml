@@ -1,0 +1,414 @@
+<odoo>
+
+<!-- 1 CLASE EXHIBICIONES -->
+
+<!--1.1. Vista en árbol para Exhibiciones Históricas -->
+
+    <record id="view_exhibicion_historica_tree" model="ir.ui.view">
+        <field name="name">exhibiciones_historicas.tree</field>
+        <field name="model">exhibiciones_historicas</field>
+        <field name="arch" type="xml">
+            <tree string="Exhibiciones Históricas">
+                <field name="computed_id"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="state" readonly="1"/>
+
+            </tree>
+        </field>
+    </record>
+
+<!--2.2. Vista en formulario para Exhibiciones históricas -->
+
+    <record id="view_exhibicion_historica_form" model="ir.ui.view">
+        <field name="name">exhibiciones_historicas.form</field>
+        <field name="model">exhibiciones_historicas</field>
+        <field name="arch" type="xml">
+            <form string="Exhibición Histórica">
+                <sheet >
+                    <!-- Contenedor principal con grid en tres columnas -->
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; padding: 15px;">
+                            <!-- Columna izquierda (Nombre y Descripción) -->
+                            <div style="display: flex; flex-direction: column;">
+                                <group string="Información General">
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="presenters" string="Presentador"/>
+                                </group>
+                            </div>
+                            <!-- Columna media (Fechas y Duración) -->
+                            <div style="display: flex; flex-direction: column;">
+                                <group string="Detalles de la Exhibición">
+                                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                        <div style="flex: 1; min-width: 250px; padding: 10px; border: 2px solid #ccc; border-radius: 8px; background-color: #f9f9f9; text-align: center;">
+                                            <span style="font-weight: bold; display: block;">Fecha de Inicio</span>
+                                            <field name="start_date"/>
+                                        </div>
+                                        <div style="flex: 1; min-width: 250px; padding: 10px; border: 2px solid #ccc; border-radius: 8px; background-color: #f9f9f9; text-align: center;">
+                                            <span style="font-weight: bold; display: block;">Fecha de Fin</span>
+                                            <field name="end_date"/>
+                                        </div>
+                                    </div>
+                                </group>
+                                <group>
+                                    <field name="old" label="Periodo"/>
+                                </group>
+                            </div>
+                            <!-- Columna derecha (Fechas y Duración) -->
+                            <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                                <div style="flex: 1; display: flex; justify-content: center; align-items: center; height: 100%;">
+                                    <field name="image" widget="image" style="width: 100%; max-height: 250px; max-width: 300px; object-fit: contain;"/>
+                                </div>
+                            </div>
+                        </div>
+                    <notebook>
+                        <page string="Artefactos pertenecientes">
+                            <div style="width: 100%; height: 100%; overflow-x: auto; padding: 10px;">
+                                <field name="artifacts_ids" nolabel="1" options="{'no_create': True}" string="Artefactos">
+                                    <tree string="Artefactos">
+                                        <field name="name" string="Nombre"/>
+                                        <field name="description" string="Descripción"/>
+                                        <field name="value" string="Valor"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                        <page string="Eventos Asociados">
+                            <div style="width: 100%; height: 100%; overflow-x: auto; padding: 10px;">
+                                <field name="events_ids" readonly="1" nolabel="1" options="{'no_create': True}" string="Eventos"/>
+                            </div>
+                        </page>
+                    </notebook>
+                    
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+<!--1.3. Acción para abrir la vista de Exhibiciones Históricas -->
+
+    <record id="action_view_exhibicion_historica_tree" model="ir.actions.act_window">
+        <field name="name">Exhibiciones Históricas</field>
+        <field name="res_model">exhibiciones_historicas</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_exhibicion_historica_tree"/>
+        <field name="target">current</field>
+    
+    </record>
+
+
+<!-- 2 CLASE Eventos -->
+
+
+<!--2.1. Vista en árbol para Eventos Históricos -->
+
+    <record id="view_evento_tree" model="ir.ui.view">
+        <field name="name">evento_historico.tree</field>
+        <field name="model">eventos_historicos</field>
+        <field name="arch" type="xml">
+            <tree string="Eventos Históricos">
+                <field name="event_id"/>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="location"/>
+            </tree>
+        </field>
+    </record>
+
+<!--2.2. Vista en formulario para Eventos Históricos -->
+
+    <record id="view_evento_form" model="ir.ui.view">
+        <field name="name">evento_historico.form</field>
+        <field name="model">eventos_historicos</field>
+        <field name="arch" type="xml">
+            <form string="Evento Histórico">
+                <sheet>
+                    <div style="display: flex; width: 100%; gap: 20px; justify-content: space-between; padding: 10px;">
+                        <div style="flex: 1; width: 50%">
+                            <group>
+                                <field name="name"/>
+                                <field name="description" />
+                                <field name="location"/>
+                            </group>
+                        </div>   
+                        <div style="flex: 1; width: 50%"> 
+                            <group>
+                                <field name="date"/>
+                                <field name="exhibition_id" widget="selection"/>
+                                <field name="seats"/>
+                                <field name="occupied_seats" widget="percentpie" options="{'max': 100}"/>
+                            </group>
+                        </div>
+                    </div>
+                    <div style="width: 100%; overflow-x: auto">
+                        <group>
+                            <field name="participants"/>
+                        </group>
+                    </div>
+                    <notebook>
+                        
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+<!-- 2.3. Action view Eventos Históricos -->
+
+    <record id="action_view_eventos_tree" model="ir.actions.act_window">
+        <field name="name">Eventos Históricos</field>
+        <field name="res_model">eventos_historicos</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_evento_tree"/>
+        <field name="target">current</field>
+    </record>
+
+
+<!-- 3 CLASE ARTEFACTO -->
+
+<!-- 3.1 Vista en árbol para Eventos Históricos -->
+
+    <record id="view_artefacto_historico_tree" model="ir.ui.view">
+        <field name="name">artefactos_historicos.tree</field>
+        <field name="model">artefactos_historicos</field>
+        <field name="arch" type="xml">
+            <tree string="Artefactos Históricos">
+                <field name="custom_id"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="date_found" />
+            </tree>
+        </field>
+    </record>
+
+<!-- 3.2 Vista en formulario para Eventos Históricos -->
+
+    <record id="view_artefacto_historico_form" model="ir.ui.view">
+        <field name="name">artefactos_historicos.form</field>
+        <field name="model">artefactos_historicos</field>
+        <field name="arch" type="xml">
+            <form string="Artefacto Histórico">
+                <sheet>
+                    <!-- Grupo contenedor de dos columnas -->
+                    <group>
+                        <!-- Primera columna -->
+                        <group string="Información Básica">
+                            <field name="custom_id"/>
+                            <field name="name"/>
+                            <field name="description" />
+                            <field name="material_fabrication"/>
+                            
+                        </group>
+                        <!-- Segunda columna-->
+                        <group string="Detalles">
+                            <field name="image" widget="image" options="{'widget': 'image', 'size': [64, 64]}"/>
+                            <field name="date_found"/>
+                            <field name="value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Exhibiciones en las que participa">
+                            <div style="width: 100%; overflow-x: auto; padding: 30px;">
+                                <field name="exhibition_ids"/>
+                            </div>
+                        </page>
+                        <page string="Tipologias de Artefactos">
+                            <field name="tipology_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+<!-- 3.3. Action view Artefacto Historico -->
+
+    <record id="action_view_artefacto_historico_tree" model="ir.actions.act_window">
+        <field name="name">Artefactos Históricos</field>
+        <field name="res_model">artefactos_historicos</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_artefacto_historico_tree"/>
+        <field name="target">current</field>
+    </record>
+
+
+
+<!-- 4. CLASE CATEGORÍA -->
+
+<!-- 4.1 Vista en árbol para tipología -->
+
+    <record id="view_tipologia_tree" model="ir.ui.view">
+        <field name="name">tipologia.tree</field>
+        <field name="model">tipologias_artefactos</field>
+        <field name="arch" type="xml">
+            <tree string="Tipología de Artefactos">
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+<!-- 4.2 Vista en formulario para tipología -->
+
+    <record id="view_tipologia_form" model="ir.ui.view">
+        <field name="name">tipologia.form</field>
+        <field name="model">tipologias_artefactos</field>
+        <field name="arch" type="xml">
+            <form string="Tipología de Artefactos">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        
+                    </group>
+                    <notebook>
+                        <page string="Artefactos">
+                            <field name="artefacts_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!-- 4.3. Action view Artefacto Historico -->
+
+    <record id="action_tipologia_tree" model="ir.actions.act_window">
+        <field name="name">Tipologías de Artefactos</field>
+        <field name="res_model">tipologias_artefactos</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_tipologia_tree"/>
+    </record>
+
+
+<!-- 5. SEARCHVIEWS -->
+
+<!-- 5.1. Vista de búsqueda para Exhibiciones Históricas -->
+
+    <record id="view_exhibicion_historica_search" model="ir.ui.view">
+        <field name="name">exhibiciones_historicas.search</field>
+        <field name="model">exhibiciones_historicas</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Exhibiciones">
+                <!-- Campos a buscar -->
+                <field name="name" string="Nombre"/>
+                <field name="description" string="Descripción"/>
+                <!-- Filtros -->
+                <filter name="filter_PresenterName" string="Con presentador" domain="[('presenters.name', '!=', False)]"/>
+                <filter name="filter_NoPresenter" string="Sin presentador" domain="[('presenters', '=', False)]"/>
+               <!-- Agrupar por -->
+                <group expand="1" string="Agrupar por">
+                    <filter string="Periodo" name="group_by_edad" context="{'group_by': 'old'}" />
+                    <filter string="Estado" name="group_by_state" context="{'group_by': 'state'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+<!--5.2. Vista de búsqueda para Eventos Históricos -->
+
+    <record id="view_exhibicion_eventos_historicos" model="ir.ui.view">
+        <field name="name">eventos_historicos.search</field>
+        <field name="model">eventos_historicos</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Exhibiciones">
+                <!-- Campos a buscar -->
+                <field name="name" string="Nombre"/>
+                <field name="description" string="Descripción"/>
+                <!-- Filtros -->
+                <filter name="filter_available" string="Con Plazas Disponibles" domain="[('occupied_seats', '&lt;', 100)]"/>
+                <filter name="filter_full" string="Sin Plazas Disponibles" domain="[('occupied_seats', '=', 100)]"/>
+                <!-- Agrupar por -->
+                <group expand="1" string="Agrupar por">
+                    <filter string="Localidades" name="group_by_location" context="{'group_by': 'location'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+<!--5.3. Vista de búsqueda para Artefactos Históricos -->
+
+    <record id="view_artefactos_historicos_search" model="ir.ui.view">
+        <field name="name">artefactos_historicos.search</field>
+        <field name="model">artefactos_historicos</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Artefactos Históricos">
+                <!-- Campos a buscar -->
+                <field name="name" string="Nombre del Artefacto"/>
+                <!-- Filtros -->
+                <filter name="filter_value_above_1000" string="Valor superior a 1000" domain="[('value', '&gt;', 1000)]"/>
+                <filter name="filter_value_below_1000" string="Valor inferior a 1000" domain="[('value', '&lt;', 1000)]"/>
+                <!-- Agrupar por -->
+                <group expand="1" string="Agrupar por">
+                    <filter string="Moneda" name="group_by_currency" context="{'group_by': 'currency_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+<!--5.4. Vista de búsqueda para Tipologías de Artefactos -->
+
+    <record id="view_tipologia_search" model="ir.ui.view">
+        <field name="name">tipologias_artefactos.search</field>
+        <field name="model">tipologias_artefactos</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Tipologías de Artefactos">
+                <field name="name" string="Nombre"/>
+                <field name="description" string="Descripción"/>
+                
+                <!-- Filtros -->
+                <filter name="filter_with_artefacts" string="Con Artefactos" domain="[('artefacts_ids', '!=', False)]"/>
+                <filter name="filter_without_artefacts" string="Sin Artefactos" domain="[('artefacts_ids', '=', False)]"/>
+
+            </search>
+        </field>
+    </record>
+
+
+
+<!--6. MENUS -->
+
+<!--6.1. Menú principal -->
+
+   <menuitem id="menu_gestion_patrimonial" 
+        name="Gestión Patrimonial e Histórica" 
+        sequence="10" />
+
+<!--6.2. Submenu para Exhibiciones -->
+
+    <menuitem id="menu_exhibition" 
+        name="Exhibiciones" 
+        parent="menu_gestion_patrimonial" 
+        action="action_view_exhibicion_historica_tree" 
+        sequence="1"/>
+
+<!--6.3. Submenú para Artefactos -->
+    <menuitem id="menu_artifact" 
+        name="Artefactos" 
+        parent="menu_gestion_patrimonial" 
+        action="action_view_artefacto_historico_tree" 
+        sequence="3" />
+
+<!--6.4. Submenú para Eventos -->
+    <menuitem id="menu_eventos" 
+        name="Eventos" 
+        parent="menu_gestion_patrimonial" 
+        action="action_view_eventos_tree" 
+        sequence="2"/>
+
+<!--6.5. Submenú para Tipologías -->
+
+    <menuitem id="menu_tipologia" 
+        name="Tipologías" 
+        parent="menu_gestion_patrimonial" 
+        action="action_tipologia_tree" 
+        sequence="4"/>
+   
+</odoo>
